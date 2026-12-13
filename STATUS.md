@@ -1,6 +1,6 @@
 # STATUS
 
-**Last updated:** 2026-12-10
+**Last updated:** 2026-12-13
 
 ## Setup
 
@@ -18,7 +18,7 @@
 |---|---|---|
 | Live site | `v2026.11.21-35` (= `main` @ `97d4725`, #22) | None; nothing on `main` is undeployed |
 | PR #23 (Dependabot: actions group bump) | Open since 2026-12-01 | Add `run-ci`, merge if green |
-| Session handoff (this file, CLAUDE.md, SessionStart hook) | PR open from `docs/session-handoff` | Add `run-ci`, merge if green |
+| Auragika Drive at `/drive/` + Play section | Branch `feat/drive`, 2 local commits, not pushed; checks + 6 browser tests pass locally | User says push → PR, `run-ci`, merge, Deploy |
 
 ## Open items / waiting on me
 

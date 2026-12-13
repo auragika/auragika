@@ -144,10 +144,14 @@ main:focus { outline: none; }
 .soon-tagline { font-family: var(--font-serif); font-style: italic; font-size: 1.15rem; color: var(--text-2); margin-bottom: 6px; }
 .soon-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .soon-visit { margin-left: auto; flex-shrink: 0; }
+/* On phones the button drops below the text instead of squeezing it. */
+@media (max-width: 639px) { .soon-main:has(.soon-visit) { flex-wrap: wrap; } .soon-main:has(.soon-visit) > div { flex: 1 1 0; } .soon-main .soon-visit { margin-left: 0; width: 100%; justify-content: center; } }
 .samples { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 640px) { .samples { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .sample { aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: var(--surface-2); }
 .sample img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.samples-wide .sample { aspect-ratio: 16 / 10; }
+@media (min-width: 640px) { .samples-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .sample-empty { aspect-ratio: 4 / 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 12px; text-align: center; border: 1px dashed var(--line-2); background: transparent; color: var(--text-2); font-weight: 600; font-size: .9rem; }
 
 /* ---------- People ---------- */
