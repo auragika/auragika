@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Auragika Drive · learn to drive a manual car</title>
+<meta name="description" content="Free 3D driving practice in your browser: learn clutch control, gears, signals, keeping distance and reverse parking in a manual car, in a Bengaluru-style city with autos, bikes, buses and cows.">
+<meta name="claude:search" content="A 3D driving practice game: drive a compact SUV with clutch, brake, accelerator, a 5-speed manual gearbox and steering through an Indian city with auto-rickshaws, bikes, buses, cows, traffic signals and speed breakers. Nine lessons cover the pedals, clutch control, gear changes, keeping distance, signals and reverse parking with mirrors, parking sensors and a rear camera. A driving school simulator with stars and coins.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffc400;--ink:#f5f3ee;--pan:rgba(15,16,18,.84);--line:rgba(255,255,255,.13);--good:#4ade80;--bad:#ff5a4a;--amb:#ffb020}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#15171a;color:var(--ink);font:15px/1.4 Barlow,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.pan{background:var(--pan);border:1px solid var(--line);border-radius:14px}
+.hide{display:none!important}
+#load{position:fixed;inset:0;display:grid;place-items:center;font:600 20px Barlow;background:#15171a;z-index:50}
+#lesson{position:fixed;left:10px;top:10px;width:min(350px,42vw);padding:10px 12px}
+#lesson h3{margin:0;font:600 13px Barlow;color:var(--y);display:flex;justify-content:space-between;gap:8px}
+#step{font:600 17px/1.3 Barlow;margin:5px 0 3px}
+#tip{font-size:13px;opacity:.82}
+#dots{display:flex;gap:4px;margin-top:7px}#dots i{flex:1;height:4px;border-radius:2px;background:#ffffff26}#dots i.on{background:var(--y)}
+#arrow{display:inline-block;width:22px;height:22px;vertical-align:middle;transition:transform .1s}
+#score{position:fixed;right:10px;top:10px;padding:8px;display:grid;gap:6px;justify-items:end}
+#mini{width:132px;height:132px;border-radius:10px;display:block;background:#2b2d24}
+#stats{display:flex;gap:10px;font:600 15px 'Barlow Condensed';letter-spacing:.3px}
+#stats b{color:var(--y)}
+#topbtn{display:flex;gap:6px}
+#topbtn button{background:#ffffff14;border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:13px;min-height:34px}
+#sig{position:fixed;left:50%;transform:translateX(-50%);top:8px;display:flex;gap:8px;align-items:center;padding:5px 10px;font:600 15px 'Barlow Condensed'}
+#sig .lim{width:34px;height:34px;border-radius:50%;border:4px solid #e0261b;background:#fff;color:#111;display:grid;place-items:center;font:700 14px 'Barlow Condensed'}
+#sig .lt{width:14px;height:14px;border-radius:50%;display:inline-block;vertical-align:-2px;margin-right:4px}
+#toasts{position:fixed;left:50%;top:30%;transform:translateX(-50%);display:grid;gap:6px;justify-items:center;pointer-events:none;width:90vw}
+.toast{padding:7px 15px;border-radius:999px;font:600 16px Barlow;background:var(--pan);border:1px solid var(--line);animation:tin .25s;text-align:center}
+.toast.good{border-color:var(--good);color:#d3fbe0}.toast.bad{border-color:var(--bad);color:#ffd9d3}.toast.tip{border-color:var(--y);color:#fff1c2}
+@keyframes tin{from{transform:translateY(8px);opacity:0}}
+#dash{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);display:flex;gap:12px;align-items:center;padding:8px 12px}
+.gauge{position:relative;width:118px;text-align:center}
+.gauge svg{width:118px;height:66px;display:block}
+.gauge path{fill:none;stroke-width:9;stroke-linecap:round}
+#rpmT{position:absolute;left:0;right:0;top:34px;font:700 20px 'Barlow Condensed'}
+.gauge small,.spd small{font-size:11px;opacity:.7;display:block}
+.spd{text-align:center;width:66px}.spd b{font:700 38px/1 'Barlow Condensed'}
+.gearbox{text-align:center;width:46px}#gearT{font:700 40px/1 'Barlow Condensed';color:var(--y)}
+#shiftT{display:block;font:700 13px 'Barlow Condensed';height:16px;color:var(--good)}
+#hpat{width:92px;height:66px;cursor:pointer}
+#hpat line{stroke:#ffffff55;stroke-width:3;stroke-linecap:round}
+#hpat circle{fill:#2b2d31;stroke:#ffffff44}#hpat circle.on{fill:var(--y);stroke:var(--y)}
+#hpat text{fill:#fff;font:700 11px Barlow;text-anchor:middle;dominant-baseline:central;pointer-events:none}#hpat text.on{fill:#111}
+.lamps{display:grid;grid-template-columns:1fr 1fr;gap:3px;font:700 11px 'Barlow Condensed'}
+.lamps span{padding:2px 5px;border-radius:4px;background:#ffffff10;color:#ffffff40;text-align:center}
+.lamps span.on{background:#ff4a3a33;color:#ff8a7a}.lamps span.go{background:#4ade8033;color:#9ff0bd}.lamps span.ind{background:#ffb02040;color:#ffc966}
+.pedals{display:flex;gap:6px;align-items:flex-end}
+.pb{position:relative;width:22px;height:62px;border-radius:6px;background:#ffffff12;overflow:hidden}
+.pb i{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--y)}
+#pbB i{background:#ff6b5a}#pbA i{background:var(--good)}
+.pb .bite{position:absolute;left:0;right:0;top:25%;height:40%;border-top:1px dashed #fff8;border-bottom:1px dashed #fff8;background:#ffffff14}
+.pb span{position:absolute;left:0;right:0;top:3px;text-align:center;font:700 11px Barlow;mix-blend-mode:difference}
+.pb.bitev{box-shadow:0 0 0 2px var(--y)}
+#radarW{position:fixed;left:10px;bottom:10px;padding:6px;text-align:center}
+#radar{width:104px;height:124px;display:block}
+#gap{font:600 13px 'Barlow Condensed';margin-top:2px;max-width:104px}
+.mf{position:fixed;border:4px solid #0c0c0d;border-radius:12px;pointer-events:none;box-shadow:0 4px 16px #0007}
+.mf span{position:absolute;left:6px;bottom:3px;font:700 10px Barlow;color:#fff;text-shadow:0 1px 2px #000;opacity:.8}
+#fRear svg{position:absolute;inset:0;width:100%;height:100%}
+#fRear b{position:absolute;right:8px;top:5px;font:700 16px 'Barlow Condensed';text-shadow:0 1px 3px #000}
+/* touch */
+#touch .tw{position:fixed;left:14px;bottom:14px;width:150px;height:150px;border-radius:50%;touch-action:none}
+#touch .tw svg{width:100%;height:100%}
+#tPed{position:fixed;right:12px;bottom:12px;display:flex;gap:8px;align-items:flex-end}
+.tp{width:62px;height:150px;border-radius:12px;background:#22242a;border:2px solid #ffffff2a;position:relative;overflow:hidden;touch-action:none;display:flex;align-items:flex-start;justify-content:center;font:700 12px Barlow;padding-top:6px}
+.tp[data-p=brk]{width:74px}.tp[data-p=thr]{width:52px;height:170px}
+.tp i{position:absolute;left:0;right:0;bottom:0;height:0;background:#ffc40055;pointer-events:none}
+#tBtns{position:fixed;left:14px;bottom:174px;display:flex;flex-wrap:wrap;gap:6px;width:170px}
+#tBtns button{min-width:44px;min-height:40px;border-radius:10px;background:var(--pan);border:1px solid var(--line);font:700 12px Barlow;padding:0 8px}
+body.touch #radarW{left:auto;right:12px;bottom:200px}
+/* menu */
+#menu,#result{position:fixed;inset:0;z-index:20;display:flex}
+#menu .mw{width:min(520px,100%);height:100%;overflow-y:auto;padding:22px 20px 40px;background:linear-gradient(90deg,rgba(14,15,17,.97) 70%,rgba(14,15,17,.85));touch-action:pan-y;user-select:text}
+#menu h1{font:700 40px/1.05 'Barlow Condensed';margin:0}
+#menu h1 em{font-style:normal;color:var(--y)}
+#menu .sub{margin:6px 0 12px;opacity:.8}
+#badge{display:inline-flex;gap:10px;align-items:center;background:#ffffff10;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font:600 14px Barlow}
+#badge b{color:var(--y)}
+#menu h2{font:600 20px 'Barlow Condensed';margin:20px 0 8px}
+#lessons{display:grid;gap:8px}
+.lc{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;text-align:left;background:#ffffff0c;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:58px}
+.lc:hover,.lc:focus-visible{border-color:var(--y);outline:none;background:#ffc40012}
+.lc .n{width:34px;height:34px;border-radius:50%;background:#ffffff14;display:grid;place-items:center;font:700 16px 'Barlow Condensed'}
+.lc b{display:block;font-size:16px}.lc small{opacity:.7;font-size:13px}
+.stars{color:var(--y);font-size:16px;letter-spacing:1px;white-space:nowrap}.stars s{color:#ffffff30;text-decoration:none}
+.big{width:100%;min-height:52px;border-radius:12px;border:0;background:var(--y);color:#111;font:700 18px Barlow;margin-top:10px}
+.big.alt{background:#ffffff14;color:var(--ink);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{opacity:.75;width:44%}
+kbd{display:inline-block;background:#ffffff18;border:1px solid #ffffff30;border-bottom-width:2px;border-radius:5px;padding:0 6px;font:600 12px Barlow;margin:1px}
+.sets{display:grid;gap:8px}.sets label{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#ffffff0a;border-radius:10px;padding:8px 12px;min-height:44px}
+.sets input{width:20px;height:20px;accent-color:var(--y)}.sets select{font:inherit;background:#222;color:#fff;border:1px solid var(--line);border-radius:8px;padding:6px;font-size:16px}
+#menu .note{font-size:13px;opacity:.65;margin-top:14px}#menu .note a{color:var(--y)}
+#result{align-items:center;justify-content:center;background:rgba(8,9,10,.6)}
+#result .card{width:min(460px,92vw);max-height:92vh;overflow:auto;padding:22px;text-align:center}
+#result h2{font:700 30px 'Barlow Condensed';margin:0}
+#rStars{font-size:44px;color:var(--y);letter-spacing:4px}#rStars s{color:#ffffff25;text-decoration:none}
+#rStats{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+#rStats span{background:#ffffff12;border-radius:999px;padding:4px 10px;font-size:13px}
+#rRecap{text-align:left;background:#ffc40014;border:1px solid #ffc40055;border-radius:12px;padding:10px 14px 10px 30px;margin:12px 0}
+#rRecap li{margin:4px 0}
+#result .btns{display:flex;gap:8px}#result .btns .big{margin-top:0}
+@media(max-width:760px){#dash{gap:7px;padding:6px 8px}.gauge{display:none}#hpat{width:76px;height:56px}#lesson{width:min(300px,50vw)}#step{font-size:15px}#mini{width:96px;height:96px}.pb{height:52px;width:18px}}
+@media(max-height:520px){#mini{width:86px;height:86px}}
+body.touch .gauge,body.touch .pedals{display:none}
+@media(max-height:520px){body.touch #radarW{display:none}#touch .tw{width:118px;height:118px}.tp{height:116px;width:54px}.tp[data-p=thr]{height:130px;width:50px}.tp[data-p=brk]{width:62px}#tBtns{bottom:138px;width:156px}#tBtns button{min-height:36px}#lesson{width:min(300px,40vw)}#tip{display:none}#stats{display:none}#dash{bottom:4px}}
+#menu .brand,#nameDlg .brand{margin:0;font:700 12px Barlow;letter-spacing:4px;color:var(--y);opacity:.85}
+#hello:empty{display:none}#hello{color:var(--y)}
+button.link{background:none;border:0;padding:0;color:var(--y);text-decoration:underline;font-size:14px}
+#cars{display:grid;gap:8px}
+.car{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#ffffff0c}
+.car.on{border-color:var(--y);background:#ffc4000f}.car.soon{opacity:.55}
+.car .ci svg{width:64px;height:38px;display:block}.car.soon .ci{color:#8a8d92}
+.car b{display:flex;gap:8px;align-items:center;font-size:16px;flex-wrap:wrap}.car small{display:block;opacity:.75;font-size:13px}
+.pill{font:600 11px Barlow;font-style:normal;padding:2px 8px;border-radius:999px;background:#ffffff1a;color:#ddd}.pill.go{background:#4ade8026;color:#9ff0bd}
+.sw{display:flex;gap:8px;margin:8px 0 4px;flex-wrap:wrap}.sw button{width:28px;height:28px;border-radius:50%;border:2px solid #ffffff40;padding:0}.sw button.on{border-color:var(--y);box-shadow:0 0 0 2px #0008 inset}
+#nameDlg,#bigmap{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(8,9,10,.72)}
+#nameDlg .card{width:min(420px,92vw);padding:24px;display:grid;gap:10px}
+#nameDlg h2{font:700 34px 'Barlow Condensed';margin:0}#nameDlg h2 em{font-style:normal;color:var(--y)}#nameDlg p{margin:0;opacity:.8}
+#nameDlg label{font-weight:600;margin-top:6px}
+#nameDlg input{font:500 18px Barlow;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#0e0f11;color:var(--ink);user-select:text}
+#nameDlg input:focus{outline:2px solid var(--y);outline-offset:1px}
+.bmw{padding:10px;display:grid;gap:8px;max-width:96vw}
+#bm{width:min(84vh,92vw);height:min(84vh,92vw);border-radius:10px;display:block}
+@media(prefers-reduced-motion:reduce){.toast{animation:none}}
+</style>
+</head>
+<body>
+<div id="load">Loading the 3D engine…</div>
+<canvas id="c"></canvas>
+
+<div id="hud" class="hide">
+  <div id="lesson" class="pan"><h3><span id="lTitle">Free drive</span><span id="lTime"></span></h3><div id="step"></div><div id="tip"></div><div id="dots"></div></div>
+  <div id="sig" class="pan"><div class="lim" id="limT">40</div><div id="sigT">No signal ahead</div></div>
+  <div id="score" class="pan">
+    <div id="topbtn"><button id="bCam">View: driver</button><button id="bMap">Map</button><button id="bMenu">Menu</button></div>
+    <div id="stats"><span>Coins <b id="sCoins">0</b></span><span>Stalls <b id="sStall">0</b></span><span>Bumps <b id="sBump">0</b></span></div>
+    <canvas id="mini" width="264" height="264"></canvas>
+  </div>
+  <div id="toasts"></div>
+  <div id="radarW" class="pan"><canvas id="radar" width="208" height="248"></canvas><div id="gap">—</div></div>
+  <div class="mf" id="fC"><span>Rear-view mirror</span></div>
+  <div class="mf" id="fL"><span>Left mirror</span></div>
+  <div class="mf" id="fR"><span>Right mirror</span></div>
+  <div class="mf" id="fRear"><svg viewBox="0 0 100 56" preserveAspectRatio="none"><path d="M18 56 L30 20 M82 56 L70 20" stroke="#ffd400" stroke-width="1.2" fill="none"/><path d="M22 44 H78" stroke="#ff3b30" stroke-width="1.4"/><path d="M26 33 H74" stroke="#ffd400" stroke-width="1.2"/><path d="M29 24 H71" stroke="#4ade80" stroke-width="1.2"/></svg><b id="rearD"></b><span>Reverse camera</span></div>
+  <div id="dash" class="pan">
+    <div class="gauge"><svg viewBox="0 0 120 66"><path d="M12 60 A48 48 0 0 1 108 60" stroke="#ffffff1c"/><path d="M95.9 30.6 A48 48 0 0 1 108 60" stroke="#ff4a3a66"/><path id="tArc" d="M12 60 A48 48 0 0 1 108 60" stroke="#ffc400" pathLength="100" stroke-dasharray="0 100"/></svg><div id="rpmT">0</div><small>rpm ×1000</small></div>
+    <div class="spd"><b id="spd">0</b><small>km/h</small></div>
+    <div class="gearbox"><b id="gearT">N</b><span id="shiftT"></span></div>
+    <svg id="hpat" viewBox="0 0 100 70"></svg>
+    <div class="lamps"><span id="lpEng">ENGINE</span><span id="lpHb">(P)</span><span id="lpBelt">BELT</span><span id="lpInd">◀ ▶</span></div>
+    <div class="pedals"><div class="pb" id="pbC"><em class="bite"></em><i></i><span>C</span></div><div class="pb" id="pbB"><i></i><span>B</span></div><div class="pb" id="pbA"><i></i><span>A</span></div></div>
+  </div>
+  <div id="touch" class="hide">
+    <div class="tw" id="tWheel"><svg viewBox="-50 -50 100 100"><g id="tWg"><circle r="44" fill="none" stroke="#1d1f23" stroke-width="10"/><circle r="44" fill="none" stroke="#ffffff30" stroke-width="1"/><path d="M-40 4 H-12 M12 4 H40 M0 12 V40" stroke="#1d1f23" stroke-width="9"/><circle r="13" fill="#1d1f23" stroke="#ffffff30"/><rect x="-3" y="-49" width="6" height="10" rx="2" fill="#ffc400"/></g></svg></div>
+    <div id="tBtns"><button data-k="indL">◀</button><button data-k="indR">▶</button><button data-k="hb">(P)</button><button data-k="start">START</button><button data-k="belt">BELT</button><button data-k="horn">HORN</button></div>
+    <div id="tPed"><div class="tp" data-p="clutch"><i></i>CLUTCH</div><div class="tp" data-p="brk"><i></i>BRAKE</div><div class="tp" data-p="thr"><i></i>ACCEL</div></div>
+  </div>
+</div>
+
+<div id="menu" class="hide"><div class="mw">
+  <p class="brand">AURAGIKA</p>
+  <h1><span id="hello"></span> Learn to <em>drive</em></h1>
+  <p class="sub">Practise a manual car at home: clutch, gears, signals, traffic and parking on Bengaluru-style roads (keep left). <button class="link" id="bName">Change name</button></p>
+  <div id="badge"></div>
+  <div id="resumeRow"></div>
+  <h2>Your car</h2>
+  <div id="cars"></div>
+  <h2>Lessons</h2>
+  <div id="lessons"></div>
+  <button class="big alt" id="bFree">Free drive in the city</button>
+  <h2>Real car ↔ this game</h2>
+  <table>
+    <tr><td>Clutch (left pedal, left foot only)</td><td><kbd>Shift</kbd> hold, or <kbd>C</kbd>. Let go and it lifts slowly through the biting point</td></tr>
+    <tr><td>Brake (middle pedal)</td><td><kbd>S</kbd> or <kbd>↓</kbd></td></tr>
+    <tr><td>Accelerator (right pedal)</td><td><kbd>W</kbd> or <kbd>↑</kbd> (the longer you hold, the deeper)</td></tr>
+    <tr><td>Steering</td><td><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd></td></tr>
+    <tr><td>Gear lever</td><td><kbd>1</kbd>–<kbd>5</kbd>, <kbd>R</kbd> reverse, <kbd>N</kbd> neutral: clutch down first. Or click the H pattern</td></tr>
+    <tr><td>Engine start/stop</td><td><kbd>I</kbd> with the clutch pressed</td></tr>
+    <tr><td>Handbrake</td><td><kbd>Space</kbd></td></tr>
+    <tr><td>Indicators</td><td><kbd>Q</kbd> left, <kbd>E</kbd> right (cancel themselves after the turn)</td></tr>
+    <tr><td>Seat belt · horn</td><td><kbd>B</kbd> · <kbd>H</kbd></td></tr>
+    <tr><td>Look over shoulder</td><td>hold <kbd>Z</kbd> left, <kbd>X</kbd> right</td></tr>
+    <tr><td>Camera · map · pause</td><td><kbd>V</kbd> driver / behind / top · <kbd>Tab</kbd> city map · <kbd>Esc</kbd></td></tr>
+  </table>
+  <h2>Settings</h2>
+  <div class="sets">
+    <label>Coach voice (speaks each step)<input type="checkbox" id="oVoice"></label>
+    <label>Sound (engine, sensors, horn)<input type="checkbox" id="oSound"></label>
+    <label>On-screen wheel and pedals (phone/tablet)<input type="checkbox" id="oTouch"></label>
+    <label>Mirrors in driver view<input type="checkbox" id="oMirror"></label>
+    <label>Graphics<select id="oGfx"><option value="high">High (shadows, reflections)</option><option value="low">Fast (phones, older laptops)</option></select></label>
+    <label>Reverse position on the gear knob<select id="oRev"><option value="br">Bottom right (beside 5)</option><option value="tl">Top left (beside 1)</option></select></label>
+  </div>
+  <p class="note">Match "Reverse position" to the pattern printed on your own car's gear knob. Your name and progress are saved in this browser only; nothing is sent anywhere.</p>
+  <p class="note">Made by <a href="https://auragika.com" target="_blank" rel="noopener">Auragika</a>. A practice aid, not a substitute for lessons with a licensed instructor. Always drive with a valid licence or learner's permit.</p>
+</div></div>
+
+<div id="nameDlg" class="hide"><form class="card pan" id="nameForm">
+  <p class="brand">AURAGIKA</p>
+  <h2>Welcome to <em>Drive</em></h2>
+  <p>Learn a manual car at home: clutch, gears, signals, traffic and parking in a 3D Indian city.</p>
+  <label for="nameIn">What should your coach call you?</label>
+  <input id="nameIn" maxlength="20" autocomplete="given-name" placeholder="Your name" required>
+  <button class="big" type="submit">Let's drive</button>
+</form></div>
+
+<div id="bigmap" class="hide"><div class="bmw pan"><canvas id="bm" width="900" height="900"></canvas><button class="big alt" id="bmClose">Close map (Tab)</button></div></div>
+
+<div id="result" class="hide"><div class="card pan">
+  <h2 id="rTitle">Lesson complete</h2>
+  <div id="rStars"></div>
+  <div id="rStats"></div>
+  <ol id="rRecap"></ol>
+  <div class="btns"><button class="big alt" id="rRetry">Try again</button><button class="big" id="rNext">Next lesson</button></div>
+  <button class="big alt" id="rMenu">Lessons</button>
+</div></div>
+
+<script src="/js/three-r128.eb8549863a97355411c3259a3f93b8e1.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu"></script>
+<script src="/js/drive.be2ff474d9c7722a5711242cf4a7c1ef.js" integrity="sha384-Yb7WDrgXvGN3HOv0Z2EWPbWsoylG/aw9IKu/3+nFXS9+UiG0haD4UV3c0m6eCBHV"></script>
+</body>
+</html>

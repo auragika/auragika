@@ -1,5 +1,6 @@
-{{- /* A "What we're making next" card. Takes a dict: item (an entry of data/soon.yaml) and i (its index, for the reveal stagger).
-     An item with products or samples is the full-width feature card; see the comment in data/soon.yaml. */ -}}
+{{- /* A "What we're making next" or "Play" card. Takes a dict: item (an entry of data/soon.yaml or data/play.yaml) and i
+     (its index, for the reveal stagger). An item with products or samples is the full-width feature card; see the
+     comments in data/soon.yaml and data/play.yaml. */ -}}
 {{- $item := .item -}}
 {{- $feature := or $item.products $item.samples -}}
 <li class="soon-card{{ if $feature }} soon-feature{{ end }} reveal" style="--d:{{ mul .i 60 }}ms">
@@ -7,6 +8,7 @@
     <span class="app-icon">{{ partial "icon.html" $item.icon }}</span>
     <div>
       <h3 class="h3">{{ $item.name }}
+        {{- with $item.pill }} <span class="pill pill-accent">{{ . }}</span>{{ end }}
         {{- if eq $item.status "preview" }} <span class="pill pill-accent">Private preview</span>
         {{- else if not (and (eq $item.status "open") $item.url) }} <span class="pill pill-muted">Soon</span>{{ end }}</h3>
       {{- with $item.tagline }}
@@ -20,13 +22,17 @@
       {{- end }}
     </div>
     {{- if and (eq $item.status "open") $item.url }}
-    <a class="btn btn-secondary btn-sm soon-visit" href="{{ $item.url }}" target="_blank" rel="noopener">Visit {{ partial "icon.html" "arrow" }}<span class="sr-only"> {{ $item.name }} (opens in a new tab)</span></a>
+    {{- if $item.sametab }}
+    <a class="btn btn-secondary btn-sm soon-visit" href="{{ $item.url }}">{{ $item.cta | default "Visit" }} {{ partial "icon.html" "arrow" }}<span class="sr-only"> {{ $item.name }}</span></a>
+    {{- else }}
+    <a class="btn btn-secondary btn-sm soon-visit" href="{{ $item.url }}" target="_blank" rel="noopener">{{ $item.cta | default "Visit" }} {{ partial "icon.html" "arrow" }}<span class="sr-only"> {{ $item.name }} (opens in a new tab)</span></a>
+    {{- end }}
     {{- end }}
   </div>
   {{- if $feature }}
-  <ul class="samples" aria-label="Sample designs">
+  <ul class="samples{{ if $item.wide }} samples-wide{{ end }}" aria-label="{{ if $item.wide }}Screenshots{{ else }}Sample designs{{ end }}">
     {{- range $item.samples }}
-    {{- $img := (resources.Get .image).Resize "640x webp q85" }}
+    {{- $img := (resources.Get .image).Resize (cond $item.wide "800x webp q82" "640x webp q85") }}
     <li class="sample"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .alt }}" loading="lazy" decoding="async"></li>
     {{- else }}
     {{- range first 4 $item.products }}

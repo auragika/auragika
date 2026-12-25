@@ -15,6 +15,8 @@ auragika.com is a one-page Hugo site for Auragika, Ruchika and Anurag's studio. 
 | `assets/images/` | Photos, Prints samples (always through `resources.Get`) |
 | `assets/videos/` | App demos (720p, about 2 MB each) for `demo:` in `apps.yaml`; covers in `assets/images/demos/`. Made in `content-info-channel/auragika_promos` |
 | `static/` | `_headers` (CSP and cache), `sw.js`, `manifest.json`, icons |
+| `static/drive/`, `static/js/drive.*.js`, `static/js/three-r128.*.js` | Auragika Drive game at `/drive/`. **Generated**: edit it in `~/projects/drive-trainer`, then run `node build.mjs --site ~/projects/auragika-universe` there |
+| `data/play.yaml` | "Play" section cards (games), rendered by `soon-card.html` |
 | `tools/check-build.mjs` | Build rules checker |
 | `tests/browser/` | Headless Chrome tests with the real headers |
 | `scripts/` | Deploy helpers; `live-release.sh` prints the live release |
@@ -32,7 +34,7 @@ auragika.com is a one-page Hugo site for Auragika, Ruchika and Anurag's studio. 
 
 ## Hard rules
 
-- **Content** goes in the YAML, not the templates. Auragika Prints is the feature card in `soon.yaml`.
+- **Content** goes in the YAML, not the templates. `soon.yaml`/`play.yaml` cards take `pill`, `cta`, `sametab` and `wide` (see the comment in `play.yaml`). Auragika Prints is the feature card in `soon.yaml`.
 - **Assets:** CSS and JS go through `minify | fingerprint` with SRI. Never link anything under `/css/`, `/js/` or `/images/` without fingerprinting it, because the `immutable` cache headers and the service worker depend on the hash.
 - **Live release:** keep the release first in `<meta name="auragika-build" content="<release> <commit>">`, because `live-release.sh` parses it.
 - **Theme:** never edit `auragika.css` (replace the whole file to update it). `app.css` uses theme tokens only. The accent (violet) is the four `--accent*` tokens plus `--bg-glow`, set in both theme blocks. One `.btn-primary` per view, `.mono` for numbers, green and red only for meaning, small motion that honours `prefers-reduced-motion`.

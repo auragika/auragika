@@ -18,7 +18,8 @@
 |---|---|---|
 | Live site | `v2026.11.21-35` (= `main` @ `97d4725`, #22) | None; nothing on `main` is undeployed |
 | PR #23 (Dependabot: actions group bump) | Open since 2026-12-01 | Add `run-ci`, merge if green |
-| Session handoff (this file, CLAUDE.md, SessionStart hook) | PR open from `docs/session-handoff` | Add `run-ci`, merge if green |
+| Auragika Drive at `/drive/` + Play section | Pull request open from `feat/drive` | Merge if green, then Deploy |
+| oncall-agent page at `/oncall/` | Pull request open from `feat/oncall` | Merge if green, then Deploy |
 
 ## App demo videos (PR from `feat/app-demos`)
 
@@ -27,6 +28,9 @@
 - Later: Grove's demo once its 2026-11-10 security findings are fixed; Drive's once #25 is live. Both videos are ready.
 
 ## Open items / waiting on me
+
+- [ ] Pick the next growth app after Drive (top picks: QuizClash Daily, a pass-the-phone party game).
+- [ ] Before growth work: add analytics (`feat/cloudflare-analytics` is unmerged) and an `og:image`.
 
 From the Auragika Website board (all Todo):
 

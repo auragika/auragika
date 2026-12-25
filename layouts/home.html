@@ -35,6 +35,16 @@
     {{ partial "demo-player.html" . }}
   </section>
 
+  {{/* ── Play: games and practice tools ── */}}
+  <section id="play" class="page section">
+    {{ partial "section-head.html" (dict "eyebrow" "Play" "title" "Practise for real life") }}
+    <ul class="soon">
+      {{- range $i, $item := hugo.Data.play }}
+      {{ partial "soon-card.html" (dict "item" $item "i" $i) }}
+      {{- end }}
+    </ul>
+  </section>
+
   {{/* ── Watch: channels we run ── */}}
   <section id="watch" class="page section">
     {{ partial "section-head.html" (dict "eyebrow" "Watch" "title" "Our channel") }}

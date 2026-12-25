@@ -164,3 +164,20 @@ test('install strip: offers Install on beforeinstallprompt, calls prompt(), stay
   assert.deepEqual(problems(p), [], 'console errors');
   await p.close();
 });
+
+// The game is generated from the drive-trainer project (static/drive/ + hashed /js/ files). Without WebGL
+// (some CI machines) it shows a message instead, which is fine; it must still load cleanly under the CSP.
+test('drive game at /drive/: loads under the CSP, asks for a name, starts a lesson', async () => {
+  const p = await open('drive', 1280, 800, false, '/drive/');
+  await p.waitFor("!document.getElementById('load') || /WebGL/.test(document.getElementById('load').textContent)", 30000);
+  if (await p.eval("!document.getElementById('load')")) {
+    assert.equal(await p.eval("document.getElementById('nameDlg').classList.contains('hide')"), false, 'no name prompt on the first visit');
+    await p.eval("document.getElementById('nameIn').value = 'Test'; document.getElementById('nameForm').requestSubmit(); true");
+    assert.equal(await p.eval("document.getElementById('hello').textContent"), 'Hi Test!');
+    await p.eval("document.querySelector('.lc').click(); true");
+    await p.waitFor("!document.getElementById('hud').classList.contains('hide')", 5000);
+  }
+  assert.deepEqual(await p.eval('window.__csp'), [], 'CSP violations');
+  assert.deepEqual(problems(p).filter(l => !/WebGL/i.test(l)), [], 'console errors');
+  await p.close();
+});

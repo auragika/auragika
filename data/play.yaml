@@ -1,0 +1,20 @@
+# "Play" section: games and practice tools, shown as full-width feature cards (layouts/_partials/soon-card.html).
+# Same fields as soon.yaml, plus: pill (a highlighted label), cta (button text, default "Visit"),
+# sametab (open the link in this tab), wide (landscape screenshots, two per row).
+# The game in static/drive/ is generated from the drive-trainer project (node build.mjs --site); don't edit it here.
+- name: Auragika Drive
+  icon: steering
+  pill: New · Free
+  tagline: Learn to drive a manual car, at home
+  status: open
+  url: /drive/
+  cta: Play now
+  sametab: true
+  wide: true
+  desc: A 3D driving school in your browser. Practise the clutch, gears, signals, keeping your distance and reverse parking on Bengaluru-style roads with autos, bikes, buses and the odd cow, then recall it all in the real car.
+  products: [Clutch control, Gear changes, Signals, Safe distance, Reverse parking, City traffic]
+  samples:
+    - { image: images/drive/driver-seat.jpg, alt: "Driver's-seat view under the metro line, with mirrors, a signal countdown and the dashboard" }
+    - { image: images/drive/metro-avenue.jpg, alt: "The compact SUV from behind, keeping left on a road lined with shops and trees" }
+    - { image: images/drive/reverse-camera.jpg, alt: "Reversing between cones with the rear camera, guide lines and side mirrors" }
+    - { image: images/drive/car-and-lessons.jpg, alt: "The menu: pick a paint colour for your car and choose from nine lessons" }
