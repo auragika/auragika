@@ -1,0 +1,12 @@
+# "Tools" section: free things we made for people who build, in display order (layouts/_partials/tool-card.html).
+# icon: a key from layouts/_partials/icon.html. image: a wide screenshot under assets/, with its alt text.
+# demo: a page on this site. source: its public repo.
+# The page in static/claude-live/ is generated from the claude-live project (node site/build.mjs); don't edit it here.
+- name: Claude Live
+  icon: robot
+  tagline: Your AI sessions, as a tiny town
+  desc: Running several Claude Code sessions at once? See each one as a robot that builds, reads, thinks or waves when it needs you. It runs on your own computer and sends nothing out.
+  image: images/claude-live/town.png
+  alt: "A small town at night: robots at a terminal, a library and a help desk, with cranes over half-finished buildings"
+  demo: /claude-live/
+  source: https://github.com/auragika/claude-live

@@ -10,6 +10,7 @@ auragika.com is a one-page Hugo site for Auragika, Ruchika and Anurag's studio. 
 |---|---|
 | `data/*.yaml` | All content: `apps`, `channels`, `soon`, `people` |
 | `layouts/` | `baseof.html`, `home.html`, `404.html`, `_partials/` |
+| `static/claude-live/`, `static/{js,css}/claude-live*` | Claude Live demo at `/claude-live/`. **Generated**: edit it in `~/projects/claude-live`, then run `node site/build.mjs <this checkout>` there. Its card is in `data/tools.yaml` |
 | `assets/css/` | `auragika.css` (shared theme, never edit) + `app.css` (site styles) |
 | `assets/js/` | `theme-init.js` (pre-paint, blocking) + `app.js` |
 | `assets/images/` | Photos, Prints samples (always through `resources.Get`) |

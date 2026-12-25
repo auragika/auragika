@@ -159,6 +159,21 @@ test('app demos: nothing downloads until tapped, then it plays; Esc, the button 
 
 // Chrome fires beforeinstallprompt once the page is installable (manifest, icons, service worker), and
 // headless Chrome may too, so the test dispatches its own stand-in with prompt() and userChoice.
+// Generated from the claude-live project (static/claude-live/ + hashed /js/ and /css/ files); its sessions are made up.
+for (const [size, width, height, mobile] of [['phone', 375, 812, true], ['desktop', 1280, 800, false]]) {
+  test(`claude-live demo at ${size} width: sessions appear, details open, no overflow, errors or CSP violations`, async () => {
+    const p = await open(`claude-live-${size}`, width, height, mobile, '/claude-live/');
+    await p.waitFor("document.querySelectorAll('.desk-card').length === 12");
+    assert.match(await p.eval("document.querySelector('.demo-note').textContent"), /made-up sessions/);
+    await p.eval("document.querySelector('.desk-card').click(); true");
+    assert.equal(await p.eval("document.querySelector('#drawer').open"), true, 'details did not open');
+    assert.equal(await p.eval('document.documentElement.scrollWidth - document.documentElement.clientWidth'), 0, 'horizontal overflow');
+    assert.deepEqual(await p.eval('window.__csp'), [], 'CSP violations');
+    assert.deepEqual(problems(p), [], 'console errors');
+    await p.close();
+  });
+}
+
 test('install strip: offers Install on beforeinstallprompt, calls prompt(), stays hidden once declined', async () => {
   const p = await open('install', 375, 812, true);
   await p.eval(`localStorage.removeItem('au_install_hint'); window.__prompted = 0;
