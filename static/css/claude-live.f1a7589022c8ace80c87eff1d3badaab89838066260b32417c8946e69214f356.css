@@ -502,7 +502,8 @@ section > .h2 { margin-bottom: 14px; }
 [data-theme="light"] .pill-accent { color: #155e75; }
 [data-theme="light"] .shade { fill: rgba(15, 23, 42, .08); }
 
-@media (max-width: 480px) { .brand { white-space: nowrap; } .appbar .btn-sm { padding: 0 8px; font-size: .8rem; } }
+/* No room for the status pill on phones; losing the connection still shows the message below the header. */
+@media (max-width: 480px) { .brand { white-space: nowrap; } .appbar .btn-sm { padding: 0 8px; font-size: .8rem; } #link { display: none; } }
 
 /* Only on the website version. */
 .demo-note { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; padding: 14px 18px; border-radius: 16px; border: 1px solid var(--line-2); background: var(--surface); color: var(--text-2); }
