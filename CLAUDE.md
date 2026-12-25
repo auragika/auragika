@@ -15,6 +15,7 @@ auragika.com is a one-page Hugo site for Auragika, Ruchika and Anurag's studio. 
 | `assets/images/` | Photos, Prints samples (always through `resources.Get`) |
 | `static/` | `_headers` (CSP and cache), `sw.js`, `manifest.json`, icons |
 | `tools/check-build.mjs` | Build rules checker |
+| `static/oncall/`, `static/{js,css}/oncall*` | oncall-agent page at `/oncall/`. **Generated**: edit it in `~/projects/oncall-agent`, then run `node web/tools/build-site.mjs ~/projects/auragika-universe` there |
 | `tests/browser/` | Headless Chrome tests with the real headers |
 | `scripts/` | Deploy helpers; `live-release.sh` prints the live release |
 | `.github/workflows/` | `ci.yml` (+ release on main), `deploy.yml`, `rollback.yml`, `pr-title.yml` |

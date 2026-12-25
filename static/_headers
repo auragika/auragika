@@ -3,10 +3,10 @@
 # the CSP, and tests/browser serves the build with these headers and fails on violations.
 #
 # CSP: no inline scripts (the theme pre-paint script is assets/js/theme-init.js). The only
-# third party is Google Fonts. 'unsafe-inline' in style-src is for the style="--d:…"
+# third party is Google Fonts; /oncall/ serves its own copies, hence 'self' in font-src. 'unsafe-inline' in style-src is for the style="--d:…"
 # reveal delays. A new external host needs an entry here, in the same PR.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
