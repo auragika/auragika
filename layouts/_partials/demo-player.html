@@ -1,0 +1,12 @@
+{{- /* The player for app demos, one for the page. app.js fills it in when a "Watch demo" control is used, and empties it on
+     close, so no video or cover is downloaded before then. The videos carry their own captions. */ -}}
+<dialog id="demo" class="demo" aria-labelledby="demo-title">
+  <div class="demo-body">
+    <div class="demo-head">
+      <h2 id="demo-title" class="h3"></h2>
+      <button id="demo-x" class="icon-btn icon-btn-sm" type="button" aria-label="Close the demo">{{ partial "icon.html" "x" }}</button>
+    </div>
+    <video id="demo-video" class="demo-video" width="720" height="1280" controls playsinline preload="none"></video>
+    <a id="demo-open" class="btn btn-primary" target="_blank" rel="noopener">Open app {{ partial "icon.html" "arrow" }}<span class="sr-only"> (opens in a new tab)</span></a>
+  </div>
+</dialog>

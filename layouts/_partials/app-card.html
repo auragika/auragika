@@ -1,7 +1,9 @@
 {{- /* One app in the grid. Takes a dict: app (an entry of data/apps.yaml) and i (its index, for the reveal stagger).
-     A beta app renders as a plain card: no link, no description, and an "In beta · Coming soon" banner. */ -}}
+     A beta app renders as a plain card: no link, no description, and an "In beta · Coming soon" banner.
+     An app with a demo gets a "Watch demo" control beside the card link, never inside it. app.js opens it in the
+     player (demo-player.html); without JavaScript it's a plain link to the video. */ -}}
 {{- $app := .app -}}
-<li class="reveal{{ if $app.featured }} is-featured{{ end }}" style="--d:{{ mul .i 60 }}ms">
+<li class="reveal{{ if $app.featured }} is-featured{{ end }}{{ if $app.demo }} has-demo{{ end }}" style="--d:{{ mul .i 60 }}ms">
   {{- if $app.beta }}
   <div class="card app-card is-beta">
     <span class="app-icon">{{ partial "icon.html" $app.icon }}</span>
@@ -29,5 +31,10 @@
     {{- end }}
     <span class="sr-only">(opens in a new tab)</span>
   </a>
+  {{- with $app.demo }}
+  {{- $video := resources.Get (printf "videos/%s.mp4" .) | fingerprint }}
+  {{- $cover := resources.Get (printf "images/demos/%s.jpg" .) | fingerprint }}
+  <a class="btn btn-secondary btn-sm demo-btn" href="{{ $video.RelPermalink }}" data-cover="{{ $cover.RelPermalink }}" data-name="{{ $app.name }}" data-url="{{ $app.url }}">{{ partial "icon.html" "play" }}Watch demo<span class="sr-only"> of {{ $app.name }}</span></a>
+  {{- end }}
   {{- end }}
 </li>

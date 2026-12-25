@@ -19,6 +19,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /images/*
   Cache-Control: public, max-age=31536000, immutable
+/videos/*
+  Cache-Control: public, max-age=31536000, immutable
 
 # The service worker must always be revalidated, or updates to it get stuck.
 /sw.js

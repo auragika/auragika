@@ -1,4 +1,4 @@
-/* Auragika: theme toggle, scroll reveal, card spotlight, install strip, service worker. */
+/* Auragika: theme toggle, scroll reveal, card spotlight, demo player, install strip, service worker. */
 (function () {
   'use strict';
 
@@ -55,6 +55,41 @@
         card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
         card.style.setProperty('--my', (e.clientY - r.top) + 'px');
       });
+    });
+  }
+
+  // App demos: "Watch demo" opens one shared <dialog>. The video is fetched only then, and dropped on close.
+  // Without <dialog> support the control stays a plain link to the video.
+  function initDemos() {
+    var dialog = document.getElementById('demo');
+    if (!dialog || !dialog.showModal) return;
+    var video = document.getElementById('demo-video');
+    var opener = null;
+
+    document.querySelectorAll('.demo-btn').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return; // open the video in a new tab or window, as for any link
+        e.preventDefault();
+        opener = btn;
+        document.getElementById('demo-title').textContent = btn.dataset.name;
+        document.getElementById('demo-open').href = btn.dataset.url;
+        video.poster = btn.dataset.cover;
+        video.src = btn.getAttribute('href');
+        dialog.showModal();
+        var playing = video.play();
+        // Refused autoplay, or closed before it started: the controls are there either way.
+        if (playing) playing.catch(function () {});
+      });
+    });
+    document.getElementById('demo-x').addEventListener('click', function () { dialog.close(); });
+    // The padding belongs to .demo-body, so a click on the dialog itself is a click on the backdrop.
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', function () {
+      video.pause();
+      video.removeAttribute('src');
+      video.removeAttribute('poster');
+      video.load();
+      if (opener) opener.focus();
     });
   }
 
@@ -134,6 +169,7 @@
   initTheme();
   initReveal();
   initSpotlight();
+  initDemos();
   initInstall();
   registerServiceWorker();
 })();

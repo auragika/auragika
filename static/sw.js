@@ -1,10 +1,11 @@
 /* Auragika service worker: lets the page open offline and keeps repeat visits fast.
    - Pages and other un-fingerprinted files (manifest, icons): network first, cache as fallback.
    - Fingerprinted assets (/css/, /js/, /images/ carry a content hash in the name): cache first.
+   - Videos: left to the browser. They're large, and players ask for them in ranges (206), which the cache can't store.
    - Cross-origin requests (Google Fonts) are left to the browser.
    Bump CACHE when the caching rules change; old caches are deleted on activate. */
 
-var CACHE = 'auragika-v4';
+var CACHE = 'auragika-v5';
 var HASHED = /^\/(css|js|images)\//;
 
 self.addEventListener('install', function (e) {
@@ -32,7 +33,7 @@ function store(req, res) {
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   var url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (req.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/videos/')) return;
 
   if (HASHED.test(url.pathname)) {
     e.respondWith(caches.match(req).then(function (hit) {

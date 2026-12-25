@@ -14,7 +14,7 @@ const { launch, sleep } = createRequire(import.meta.url)('./cdp.cjs');
 const SITE = path.resolve('public');
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',
-  '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.txt': 'text/plain', '.xml': 'application/xml',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.txt': 'text/plain', '.xml': 'application/xml', '.mp4': 'video/mp4',
 };
 
 // ---- static server applying _headers the way Netlify does (a path gets every matching block)
@@ -100,6 +100,41 @@ test('theme toggle persists across a reload', async () => {
   await p.waitFor("document.readyState === 'complete'");
   assert.equal(await p.eval('document.documentElement.dataset.theme'), 'light', 'theme not restored after reload');
   assert.equal(await p.eval("localStorage.getItem('au_theme')"), 'light');
+  assert.deepEqual(problems(p), [], 'console errors');
+  await p.close();
+});
+
+// "Watch demo" on an app card: the video loads only when asked for, and closing the player stops it.
+test('app demos: nothing downloads until tapped, then it plays; Esc, the button and the backdrop close it', async () => {
+  const p = await open('demo', 375, 812, true);
+  const fetched = () => p.eval("performance.getEntriesByType('resource').filter(r => /\\/videos\\/|images\\/demos/.test(r.name)).length");
+  const isOpen = () => p.eval("document.getElementById('demo').open");
+  assert.equal(await p.eval("document.querySelectorAll('.demo-btn').length"), 3, 'QuizClash, Pebble and Cadence have demos');
+  assert.equal(await p.eval("document.querySelectorAll('a a, a button').length"), 0, 'the demo control is outside the card link');
+  await p.eval("document.getElementById('apps').scrollIntoView(); true");
+  await sleep(300);
+  assert.equal(await fetched(), 0, 'a video or poster was fetched before a tap');
+
+  const closers = {
+    'the close button': "document.getElementById('demo-x').click()",
+    'the backdrop': "document.getElementById('demo').dispatchEvent(new MouseEvent('click', { bubbles: true }))",
+  };
+  for (const [what, close] of [...Object.entries(closers), ['Esc', null]]) {
+    await p.eval("(b => { b.focus(); b.click(); })(document.querySelectorAll('.demo-btn')[1]); true");
+    assert.ok(await isOpen(), 'the player opens');
+    assert.match(await p.eval("document.getElementById('demo-title').textContent"), /Pebble/);
+    assert.equal(await p.eval("document.getElementById('demo-open').href"), 'https://pebble.auragika.com/');
+    await p.waitFor("document.getElementById('demo-video').currentTime > 0.1", 10000);
+    if (close) await p.eval(close + '; true');
+    else for (const type of ['keyDown', 'keyUp']) await browser.send('Input.dispatchKeyEvent', { type, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 }, p.sessionId);
+    await p.waitFor("!document.getElementById('demo').open", 3000);
+// The close event comes just after the dialog shuts, so wait for the video to be let go. waitFor throws if it never is.
+    await p.waitFor("document.getElementById('demo-video').paused && !document.getElementById('demo-video').hasAttribute('src')", 3000);
+    assert.ok(await p.eval("document.activeElement === document.querySelectorAll('.demo-btn')[1]"), `${what}: focus isn't back on the button`);
+  }
+  assert.equal(await p.eval('document.documentElement.scrollWidth - document.documentElement.clientWidth'), 0, 'horizontal overflow');
+  assert.equal(await p.eval("caches.keys().then(async ks => (await Promise.all(ks.map(async k => (await (await caches.open(k)).keys()).map(r => r.url)))).flat().filter(u => u.includes('/videos/')).length)"), 0, 'the service worker cached a video');
+  assert.deepEqual(await p.eval('window.__csp'), [], 'CSP violations');
   assert.deepEqual(problems(p), [], 'console errors');
   await p.close();
 });
