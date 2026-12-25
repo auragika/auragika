@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>oncall-agent: an AI agent that investigates outages</title>
+<meta name="description" content="Watch an AI agent investigate outages step by step, show its evidence and get marked on the answer.">
+<meta name="theme-color" content="#0a0b10">
+<meta name="data-base" content="/oncall/data/">
+<link rel="canonical" href="https://auragika.com/oncall/">
+<script src="/js/oncall-theme.be952219af89e53f89a6cc380ee309ff9e753835431e31b063cd726f615847aa.js" integrity="sha256-vpUiGa&#43;J5T&#43;Jpsw4DuMJ/551ODVDHjGwY81yb2FYR6o="></script>
+<link rel="stylesheet" href="/css/oncall.min.0004fd0bb7ce0e67a0067540686905fad3a979e2e936f8addba36bf160ff1296.css" integrity="sha256-AAT9C7fODmegBnVAaGkF&#43;tOpeeLpNvit26Nr8WD/EpY=">
+<link rel="icon" href="/oncall/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/oncall/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="/js/oncall.50c6b5371963fff9e5f7570aaad58353699a149981a71892def3ec65ebaec858.js" integrity="sha256-UMa1Nxlj//nl91cKqtWDU2maFJmBpxiS3vPsZeuuyFg="></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="appbar">
+  <div class="appbar-inner">
+    <a class="brand" href="#/"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><circle cx="12" cy="12" r="2.6"/></svg>oncall-agent</a>
+    <nav class="nav" aria-label="Main"><a href="#investigations">Investigations</a><a href="#how">How it works</a><a href="#results">Results</a></nav>
+    <button id="theme" class="icon-btn" type="button" aria-label="Change theme"></button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <div id="home">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>An AI agent that investigates outages, shows its evidence and gets marked on the answer.</h1>
+        <p class="hero-sub">Each recording starts with one alert. It ends with the agent’s answer next to what really happened, right or wrong.</p>
+        <div class="hero-cta">
+          <a id="watch" class="btn btn-primary btn-lg" href="#investigations">Watch an investigation</a>
+          <a class="btn btn-ghost btn-lg" href="#/tour">Explain it in 60 seconds</a>
+        </div>
+      </div>
+      <div class="hero-stage">
+        <div id="hero-map" class="hero-map" role="img" aria-label="Illustration: requests flow through a shop, the payments service fails, and the agent traces the slowdown back to it."></div>
+        <p id="hero-caption" class="hero-caption" aria-hidden="true"></p>
+      </div>
+    </section>
+    <section id="investigations" class="band">
+      <div class="band-head"><h2>Watch it work</h2><p>Every step, replayed. Pause anywhere, step through, or drag the timeline back.</p><p id="sample-note" class="sample-strip" hidden><b>Sample data.</b> These recordings are invented to show how the page works. They are not real results.</p></div>
+      <div id="picker"></div>
+    </section>
+    <section id="how" class="band">
+      <div class="band-head"><h2>How it works</h2><p>Five ideas, in plain English.</p></div>
+      <div id="how-items"></div>
+    </section>
+    <section id="results" class="band">
+      <div class="band-head"><h2>Results</h2><p>The agent and a single-prompt baseline sit the same test, on the same model.</p></div>
+      <div id="results-body"></div>
+    </section>
+    <footer class="foot"><p>oncall-agent is an <a class="link" href="https://auragika.com">Auragika</a> project by Anurag. <a class="link" href="https://github.com/anuragdevon/oncall-agent">Source and write-up on GitHub</a>.</p><p>Every replay is a recording. This page makes no model calls and stores only your theme choice.</p></footer>
+  </div>
+  <div id="view" hidden></div>
+</main>
+<noscript><p class="broken">This page plays recordings with JavaScript. Please turn it on to watch one.</p></noscript>
+</body>
+</html>

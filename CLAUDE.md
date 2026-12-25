@@ -18,6 +18,7 @@ auragika.com is a one-page Hugo site for Auragika, Ruchika and Anurag's studio. 
 | `static/drive/`, `static/js/drive.*.js`, `static/js/three-r128.*.js` | Auragika Drive game at `/drive/`. **Generated**: edit it in `~/projects/drive-trainer`, then run `node build.mjs --site ~/projects/auragika-universe` there |
 | `data/play.yaml` | "Play" section cards (games), rendered by `soon-card.html` |
 | `tools/check-build.mjs` | Build rules checker |
+| `static/oncall/`, `static/{js,css}/oncall*` | oncall-agent page at `/oncall/`. **Generated**: edit it in `~/projects/oncall-agent`, then run `node web/tools/build-site.mjs ~/projects/auragika-universe` there |
 | `tests/browser/` | Headless Chrome tests with the real headers |
 | `scripts/` | Deploy helpers; `live-release.sh` prints the live release |
 | `.github/workflows/` | `ci.yml` (+ release on main), `deploy.yml`, `rollback.yml`, `pr-title.yml` |

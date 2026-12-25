@@ -82,6 +82,24 @@ for (const [size, width, height, mobile] of [['phone', 375, 812, true], ['deskto
   });
 }
 
+// The page is generated from the oncall-agent project (static/oncall/ + hashed /js/ and /css/ files).
+for (const [size, width, height, mobile] of [['phone', 375, 812, true], ['desktop', 1280, 800, false]]) {
+  test(`oncall page at ${size} width: real recordings, one plays to its verdict, no overflow, errors or CSP violations`, async () => {
+    const p = await open(`oncall-${size}`, width, height, mobile, '/oncall/');
+    await p.waitFor("document.querySelectorAll('.pick').length > 1");
+    assert.equal(await p.eval("document.querySelector('#sample-note').hidden"), true, 'shows sample data');
+    assert.equal(await p.eval("document.fonts.ready.then(() => document.fonts.check('16px Inter'))"), true, 'its own font is blocked');
+    await p.eval("document.querySelector('#watch').click(); true");
+    await p.waitFor("!!document.querySelector('.theatre')?.replay");
+    await p.eval("(() => { const r = document.querySelector('.theatre').replay; r.seek(r.duration); })()");
+    await p.waitFor("!document.querySelector('.verdict').hidden");
+    assert.equal(await p.eval('document.documentElement.scrollWidth - document.documentElement.clientWidth'), 0, 'horizontal overflow');
+    assert.deepEqual(await p.eval('window.__csp'), [], 'CSP violations');
+    assert.deepEqual(problems(p), [], 'console errors');
+    await p.close();
+  });
+}
+
 test('404 page renders with the header and theme toggle', async () => {
   const p = await open('404', 375, 812, true, '/no-such-page');
   assert.match(await p.eval("document.querySelector('.not-found')?.textContent || ''"), /Lost in the universe/);
