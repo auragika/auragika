@@ -1,6 +1,6 @@
 # STATUS
 
-**Last updated:** 2026-12-13
+**Last updated:** 2026-12-25
 
 ## Setup
 
@@ -18,9 +18,13 @@
 |---|---|---|
 | Live site | `v2026.11.21-35` (= `main` @ `97d4725`, #22) | None; nothing on `main` is undeployed |
 | PR #23 (Dependabot: actions group bump) | Open since 2026-12-01 | Add `run-ci`, merge if green |
-| Auragika Drive at `/drive/` + Play section | Branch `feat/drive`, 2 local commits, not pushed; checks + 6 browser tests pass locally | User says push → PR, `run-ci`, merge, Deploy |
+| Auragika Drive at `/drive/` + Play section | Pull request open from `feat/drive` | Merge if green, then Deploy |
+| oncall-agent page at `/oncall/` | Pull request open from `feat/oncall` | Merge if green, then Deploy |
 
 ## Open items / waiting on me
+
+- [ ] Pick the next growth app after Drive (top picks: QuizClash Daily, a pass-the-phone party game).
+- [ ] Before growth work: add analytics (`feat/cloudflare-analytics` is unmerged) and an `og:image`.
 
 From the Auragika Website board (all Todo):
 
