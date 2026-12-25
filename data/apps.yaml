@@ -20,7 +20,7 @@
 - name: Grove
   url: https://grove.auragika.com
   icon: leaf
-  desc: A calm wellness companion for habits and mood, built to grow together.
+  desc: A private space for family and close friends, with shared vaults for notes, birthdays and logins, and chat alongside.
 - name: Ripple
   url: https://auragikaripple.netlify.app
   icon: target
