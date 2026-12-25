@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/js/claude-live-theme.024ff00456a011aa305f1c1a1e097ab356485dfda56607961790549af607c7a0.js" integrity="sha256-Ak/wBFagEaowXxwaHgl6s1ZIXf2lZgeWF5BUmvYHx6A="></script>
+<title>Claude Live: watch your Claude Code sessions as a robot town</title>
+<meta name="description" content="A free local page that turns every Claude Code session on your computer into a robot in a small town. See who is working, who is finished and who needs you.">
+<link rel="canonical" href="https://auragika.com/claude-live/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0b10">
+<link rel="icon" href="/claude-live/favicon.svg">
+<link rel="stylesheet" href="/css/claude-live.d571d1409482ab8a0354e7d6f4fa9b06ccdcf5ea9ca43ec9c942f215968a4f97.css" integrity="sha256-1XHRQJSCq4oDVOfW9PqbBszc9eqcpD7JyULyFZaKT5c=">
+<script src="/js/claude-live.c403b1d7965062921036d7faa22e49ad4a89069e23d2f59fed570c84615c90ab.js" integrity="sha256-xAOx15ZQYpIQNtf6oi5JrUqJBp4j0vWf7VcMhGFckKs=" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to sessions</a>
+<header class="appbar">
+  <div class="appbar-inner">
+    <a class="brand" href="/"><img src="/claude-live/favicon.svg" width="32" height="32" alt=""><span>Claude Live <span class="by">by Auragika</span></span></a>
+    <div class="appbar-actions">
+      <span id="link" class="pill pill-muted" role="status">Connecting</span>
+      <button id="motion" class="btn btn-ghost btn-sm" type="button">Pause motion</button>
+      <button id="theme" class="icon-btn" type="button" aria-label="Switch between light and dark">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" class="page" tabindex="-1">
+  <div class="demo-note">
+    <p><strong>This is a demo with made-up sessions.</strong> The real one runs on your own computer, reads your open Claude Code sessions and sends nothing anywhere.</p>
+    <a class="btn btn-primary" href="https://github.com/auragika/claude-live" target="_blank" rel="noopener">Get it on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+  </div>
+  <h1 id="headline" class="h1">Looking for sessions</h1>
+  <p id="lost" class="lost" role="alert" hidden>The server stopped. Run <code>./live.sh</code> in the claude-live folder and this page will reconnect by itself.</p>
+  <p id="empty" class="lede" hidden>No Claude sessions are open. Start one with <code>claude</code> in a terminal and it will appear here.</p>
+  <div id="town" hidden><div class="pan"><canvas aria-hidden="true"></canvas><div id="tip" hidden><b></b><span></span></div></div></div>
+  <section data-group="needs" aria-labelledby="g1" hidden><h2 id="g1" class="h2">Needs you <span class="mono n"></span></h2><div class="floor"></div></section>
+  <section data-group="working" aria-labelledby="g2" hidden><h2 id="g2" class="h2">Working <span class="mono n"></span></h2><div class="floor"></div></section>
+  <section data-group="idle" aria-labelledby="g3" hidden><h2 id="g3" class="h2">Finished in the last hour <span class="mono n"></span></h2><div class="floor"></div></section>
+  <section data-group="asleep" aria-labelledby="g4" hidden><h2 id="g4" class="h2">Asleep <span class="mono n"></span></h2><div class="floor beds"></div></section>
+</main>
+<dialog id="drawer" aria-labelledby="d-name">
+  <div class="d-head">
+    <div><p id="d-project" class="d-project"></p><h2 id="d-name" class="h2"></h2></div>
+    <button id="d-close" class="icon-btn" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <dl id="d-facts"></dl>
+  <h3 class="h3">Latest steps</h3>
+  <ol id="d-steps"></ol>
+</dialog>
+</body>
+</html>

@@ -145,6 +145,13 @@ main:focus { outline: none; }
 .channel-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
 @media (min-width: 720px) { .channel-links { grid-column: 2; } }
 
+/* ---------- Tools ---------- */
+.tool { overflow: hidden; }
+.tool-shot { width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+.tool-body { display: flex; gap: 18px; align-items: flex-start; padding: 22px; }
+.tool-body .app-icon { background: var(--accent-soft); color: var(--accent); }
+.tool-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
 /* ---------- Coming soon ---------- */
 .soon { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 640px) { .soon { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

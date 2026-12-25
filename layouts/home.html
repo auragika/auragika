@@ -60,6 +60,16 @@
     </ul>
   </section>
 
+  {{/* ── Tools: free things for people who build ── */}}
+  <section id="tools" class="page section">
+    {{ partial "section-head.html" (dict "eyebrow" "Tools" "title" "Made for makers") }}
+    <ul class="channels">
+      {{- range $i, $item := hugo.Data.tools }}
+      {{ partial "tool-card.html" (dict "item" $item "i" $i) }}
+      {{- end }}
+    </ul>
+  </section>
+
   {{/* ── Coming next ── */}}
   <section id="next" class="page section">
     {{ partial "section-head.html" (dict "eyebrow" "On the way" "title" "What we're making next") }}

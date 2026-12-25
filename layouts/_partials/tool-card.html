@@ -1,0 +1,18 @@
+{{- /* A "Tools" card. Takes a dict: item (an entry of data/tools.yaml) and i (its index, for the reveal stagger). */ -}}
+{{- $item := .item -}}
+{{- $img := (resources.Get $item.image).Resize "1200x webp q85" -}}
+<li class="card tool reveal" style="--d:{{ mul .i 80 }}ms">
+  <img class="tool-shot" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $item.alt }}" loading="lazy" decoding="async">
+  <div class="tool-body">
+    <span class="app-icon">{{ partial "icon.html" $item.icon }}</span>
+    <div>
+      <h3 class="h2">{{ $item.name }}</h3>
+      <p class="channel-tagline">{{ $item.tagline }}</p>
+      <p class="muted">{{ $item.desc }}</p>
+      <div class="tool-links">
+        <a class="btn btn-secondary btn-sm" href="{{ $item.demo }}">Watch the demo<span class="sr-only"> of {{ $item.name }}</span> {{ partial "icon.html" "arrow" }}</a>
+        <a class="btn btn-ghost btn-sm" href="{{ $item.source }}" target="_blank" rel="noopener">Get the code<span class="sr-only"> for {{ $item.name }} (opens in a new tab)</span></a>
+      </div>
+    </div>
+  </div>
+</li>
