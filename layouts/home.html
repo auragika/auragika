@@ -32,6 +32,7 @@
       {{ partial "app-card.html" (dict "app" $app "i" $i) }}
       {{- end }}
     </ul>
+    {{ partial "demo-player.html" . }}
   </section>
 
   {{/* ── Watch: channels we run ── */}}

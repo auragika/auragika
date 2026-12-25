@@ -2,7 +2,7 @@
 //   - the files a Netlify upload needs are there
 //   - static/_headers carries a strict CSP and the cache rules
 //   - no inline scripts or event handlers, so the CSP can stay strict
-//   - every local CSS/JS file is fingerprinted and has SRI, and /images/ files are fingerprinted,
+//   - every local CSS/JS file is fingerprinted and has SRI, and /images/ and /videos/ files are fingerprinted,
 //     because _headers caches those paths forever and the service worker serves them cache-first
 //   - inline style attributes only set custom properties (the --d reveal delays)
 // Zero dependencies: `node tools/check-build.mjs`.
@@ -32,7 +32,7 @@ if (exists('_headers')) {
   for (const h of ['X-Frame-Options: DENY', 'X-Content-Type-Options: nosniff', 'Referrer-Policy:', 'Permissions-Policy:']) {
     if (!headers.includes(h)) problems.push(`_headers lacks ${h}`);
   }
-  for (const dir of ['css', 'js', 'images']) {
+  for (const dir of ['css', 'js', 'images', 'videos']) {
     if (!new RegExp(`^/${dir}/\\*\\s*\\n\\s*Cache-Control: public, max-age=31536000, immutable`, 'm').test(headers)) {
       problems.push(`_headers lacks the immutable cache rule for /${dir}/*`);
     }
@@ -61,7 +61,7 @@ for (const page of pages) {
     if (!HASHED.test(href)) problems.push(`${page}: ${href} isn't fingerprinted`);
     if (!attr(tag, 'integrity')) problems.push(`${page}: ${href} has no integrity (SRI)`);
   }
-  for (const m of html.matchAll(/\s(?:src|href)=["']?(\/images\/[^"'\s>]+)/g)) {
+  for (const m of html.matchAll(/\s(?:src|href|poster|data-cover)=["']?(\/(?:images|videos)\/[^"'\s>]+)/g)) {
     if (!/_hu_?[0-9a-f]+|\.[0-9a-f]{32,}\./.test(m[1])) problems.push(`${page}: ${m[1]} isn't fingerprinted (process it with Hugo)`);
   }
   if (/<[a-z][^>]*\son[a-z]+=/i.test(html)) problems.push(`${page}: inline event handler (on…=); add a listener in assets/js/app.js`);

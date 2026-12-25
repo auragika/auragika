@@ -3,19 +3,24 @@
 # users (optional): a rounded count such as "300+", shown as a "Live with 300+ users" pill. Keep it honest and current.
 # beta (optional): still in testing. The card isn't a link, hides its description and shows an "In beta · Coming soon"
 #   banner; it isn't counted as live. Keep live apps first so they sit next to the featured one.
+# demo (optional): a short video, shown by a "Watch demo" button. The value names two files: assets/videos/<demo>.mp4
+#   and its cover, assets/images/demos/<demo>.jpg. They're made in content-info-channel/auragika_promos.
 - name: QuizClash
   url: https://quizclash.auragika.com
   icon: bolt
   featured: true
+  demo: quizclash
   users: 300+
   desc: Real-time quiz battles with friends. Go one-on-one or fill a room of up to eight, and watch the answers land live.
 - name: Pebble
   url: https://pebble.auragika.com
   icon: pebble
+  demo: pebble
   desc: Track expenses, plan budgets and see where shared and personal money goes.
 - name: Cadence
   url: https://cadence.auragika.com
   icon: check
+  demo: cadence
   desc: Notes, to-dos and routines, all in one place. Simple to use, with real depth underneath.
 - name: Grove
   url: https://grove.auragika.com

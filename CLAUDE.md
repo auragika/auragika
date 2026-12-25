@@ -13,6 +13,7 @@ auragika.com is a one-page Hugo site for Auragika, Ruchika and Anurag's studio. 
 | `assets/css/` | `auragika.css` (shared theme, never edit) + `app.css` (site styles) |
 | `assets/js/` | `theme-init.js` (pre-paint, blocking) + `app.js` |
 | `assets/images/` | Photos, Prints samples (always through `resources.Get`) |
+| `assets/videos/` | App demos (720p, about 2 MB each) for `demo:` in `apps.yaml`; covers in `assets/images/demos/`. Made in `content-info-channel/auragika_promos` |
 | `static/` | `_headers` (CSP and cache), `sw.js`, `manifest.json`, icons |
 | `tools/check-build.mjs` | Build rules checker |
 | `tests/browser/` | Headless Chrome tests with the real headers |
@@ -36,6 +37,7 @@ auragika.com is a one-page Hugo site for Auragika, Ruchika and Anurag's studio. 
 - **Live release:** keep the release first in `<meta name="auragika-build" content="<release> <commit>">`, because `live-release.sh` parses it.
 - **Theme:** never edit `auragika.css` (replace the whole file to update it). `app.css` uses theme tokens only. The accent (violet) is the four `--accent*` tokens plus `--bg-glow`, set in both theme blocks. One `.btn-primary` per view, `.mono` for numbers, green and red only for meaning, small motion that honours `prefers-reduced-motion`.
 - **Grid:** the featured app is 2×2 in a three-column grid, so one featured app plus five others fills it. With another count, check for a lone card in the last row.
+- **App demos:** the "Watch demo" control stays outside the card link. Videos load only on tap, are fingerprinted under `/videos/`, and skip the service worker (range requests).
 - **CSP** (`static/_headers`): `script-src 'self'`, so no inline `<script>` and no inline handlers. Inline `style` is allowed only for custom properties (`--d`). A new third-party host needs a CSP entry in the same PR. Add any new rule to `tools/check-build.mjs`.
 - **Service worker:** network first for pages, cache first for fingerprinted assets. Bump `CACHE` when its rules change.
 - **Install strip:** `app.js` shows Install on `beforeinstallprompt`, or Share → Add to Home Screen on iOS Safari. It hides when the app is installed, or for 30 days after it's dismissed (`au_install_hint`).

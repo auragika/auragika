@@ -1,6 +1,6 @@
 # STATUS
 
-**Last updated:** 2026-12-10
+**Last updated:** 2026-12-25
 
 ## Setup
 
@@ -19,6 +19,12 @@
 | Live site | `v2026.11.21-35` (= `main` @ `97d4725`, #22) | None; nothing on `main` is undeployed |
 | PR #23 (Dependabot: actions group bump) | Open since 2026-12-01 | Add `run-ci`, merge if green |
 | Session handoff (this file, CLAUDE.md, SessionStart hook) | PR open from `docs/session-handoff` | Add `run-ci`, merge if green |
+
+## App demo videos (branch `feat/app-demos`, local only)
+
+- "Watch demo" on QuizClash, Pebble and Cadence, in a pop-up player; Grove's description corrected. Worktree: `~/projects/auragika-universe-app-demos`.
+- Waiting on Anurag: say push, then open the PR, `run-ci`, merge, Deploy.
+- Later: Grove's demo once its 2026-11-10 security findings are fixed; Drive's once #25 is live. Both videos are ready.
 
 ## Open items / waiting on me
 
