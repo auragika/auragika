@@ -20,10 +20,10 @@
 | PR #23 (Dependabot: actions group bump) | Open since 2026-12-01 | Add `run-ci`, merge if green |
 | Session handoff (this file, CLAUDE.md, SessionStart hook) | PR open from `docs/session-handoff` | Add `run-ci`, merge if green |
 
-## App demo videos (branch `feat/app-demos`, local only)
+## App demo videos (PR from `feat/app-demos`)
 
 - "Watch demo" on QuizClash, Pebble and Cadence, in a pop-up player; Grove's description corrected. Worktree: `~/projects/auragika-universe-app-demos`.
-- Waiting on Anurag: say push, then open the PR, `run-ci`, merge, Deploy.
+- Waiting on Anurag: merge once `ci-passed` is green, then Deploy.
 - Later: Grove's demo once its 2026-11-10 security findings are fixed; Drive's once #25 is live. Both videos are ready.
 
 ## Open items / waiting on me
